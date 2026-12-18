@@ -87,9 +87,11 @@ section{padding:90px 0}
 .angebot h3{color:#fff;font:600 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em}
 .angebot p{font-size:15px;color:#d5c4ba;margin-top:6px;line-height:1.5}
 
-.gemeinsam{display:grid;grid-template-columns:1.35fr .65fr;border-radius:32px;overflow:hidden;background:var(--puder-hell)}
-.gemeinsam img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:62% 50%}
-.gemeinsam .t{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.gemeinsam{display:grid;grid-template-columns:1fr;border-radius:32px;overflow:hidden;background:var(--puder-hell)}
+.gemeinsam img{width:100%;height:auto;display:block}
+.gemeinsam .t{padding:48px 56px 56px;display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:end}
+.gemeinsam .t .label{grid-column:1/-1}
+.gemeinsam .t h2{margin-top:0}
 .gemeinsam h2{font-size:clamp(36px,4.2vw,54px);margin-top:16px}
 .gemeinsam p{margin-top:18px;font-size:18px;color:#4a372e}
 
@@ -122,7 +124,7 @@ footer a{color:var(--leise)}
   .stimmen,.block .spalten,.angebot{grid-template-columns:1fr}
   .angebot div.p:nth-child(odd),.angebot div.p:nth-child(even){padding:22px 0;border-right:0}
   .block,.dunkel{padding:48px 26px}
-  .gemeinsam img{min-height:360px}
+  .gemeinsam .t{grid-template-columns:1fr}
   .gemeinsam .t{padding:40px 28px}
   section{padding:64px 0}
 }
