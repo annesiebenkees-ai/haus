@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Soul-Family-Haus · Anne Siebenkees</title>
+<meta name="description" content="Das Soul-Family-Haus von Anne Siebenkees: ein Zuhause für deinen Körper, deine Kinder, deine Seele und dein Business. Bald öffnen sich die Türen.">
+<!--
+  18.12.2026 Fassung 2 (Anne: Farben nach Marke – Readings Gelb, Mentoring Braun, Haus Puderrosa; Aufbau wie die eigenen Landingpages, kein Bogen-Foto).
+  Bausteine wie Readings-/Mentoring-Seite: Label mit Punkt, Serif-Überschrift mit kursivem Akzentwort, Farbblock, dunkler Espresso-Block mit Symbolkacheln, Foto-Karte mit Stempel.
+  Keine Preise, kein Datum. CTA = Warteraum (WhatsApp-Gruppe). Fassung 1 im Scratchpad (haus-v1.html).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--espresso:#3b231a;--braun:#6b4a37;--puder:#efc4cc;--puder-hell:#f8e3e5;--puder-tief:#b9677a;--butter:#f6e4b0;--sand:#ebdfcf;--weiss:#fffaf7;--text:#2b1d17;--leise:#6e5a50}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--weiss);font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:var(--espresso);letter-spacing:-.01em;line-height:1.04}
+h1 em,h2 em{font-style:italic;color:#9a6a3e}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--braun)}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--puder-tief)}
+.knopf{display:inline-flex;align-items:center;gap:12px;background:var(--espresso);color:#fff;text-decoration:none;font:600 16px/1 "Inter Tight",sans-serif;padding:18px 26px;border-radius:999px;transition:transform .15s}
+.knopf:hover{transform:translateY(-2px)}
+.knopf .pfeil{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--puder);color:var(--espresso);font-size:14px}
+
+nav{position:sticky;top:14px;z-index:20;max-width:1120px;margin:14px auto 0;padding:0 24px}
+nav .leiste{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:10px 12px 10px 24px;box-shadow:0 8px 30px rgba(59,35,26,.08)}
+.marke{font:700 17px/1 "Inter Tight",sans-serif;color:var(--espresso);text-decoration:none}
+.marke span{font:400 italic 19px "Instrument Serif",serif;color:var(--puder-tief);margin-left:6px}
+nav .knopf{padding:11px 16px;font-size:14px}
+
+.hero{background:#f5ecd9;margin-top:-70px;padding:130px 0 0;overflow:hidden}
+.hero .wrap>div:first-child{padding-bottom:80px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(46px,6.2vw,84px);margin:22px 0 24px}
+.hero p.lead{font-size:20px;color:#4a372e;max-width:540px}
+.hero .knopf{margin-top:32px}
+.raeume-kurz{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.raeume-kurz span{padding:9px 15px;border-radius:999px;background:var(--puder);font:600 13.5px/1 "Inter Tight",sans-serif;color:var(--espresso)}
+.foto{position:relative}
+.foto{display:flex;justify-content:center}
+.foto img{height:720px;width:auto;display:block;filter:drop-shadow(0 24px 30px rgba(59,35,26,.18))}
+.stempel{position:absolute;right:10px;top:70px;background:var(--puder);color:var(--espresso);font:700 14px/1.2 "Inter Tight",sans-serif;padding:14px 16px;border-radius:16px;transform:rotate(4deg);text-align:center;box-shadow:0 12px 28px rgba(90,40,50,.15)}
+.foto .zahl{position:absolute;left:0;bottom:90px;background:var(--espresso);color:#fff;border-radius:18px;padding:16px 20px;font:700 15px/1.25 "Inter Tight",sans-serif;box-shadow:0 16px 30px rgba(59,35,26,.25)}
+.foto .zahl b{display:block;font-size:22px;color:var(--butter)}
+.angebot .p:nth-child(4n+1) .ic,.angebot .p:nth-child(4n) .ic{background:var(--puder)}
+
+section{padding:90px 0}
+.kopf{max-width:760px;margin-bottom:40px}
+.kopf h2{font-size:clamp(38px,4.8vw,60px);margin-top:16px}
+.kopf p{margin-top:18px;font-size:18.5px;color:#4a372e}
+
+.stimmen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stimme{background:var(--puder-hell);border-radius:22px;padding:26px 24px;font:600 18px/1.4 "Inter Tight",sans-serif;color:var(--espresso)}
+.stimme::before{content:"„";display:block;font:400 italic 54px/.6 "Instrument Serif",serif;color:var(--puder-tief);margin-bottom:12px}
+.fazit{margin-top:28px;font:700 21px/1.4 "Inter Tight",sans-serif;max-width:760px;color:var(--espresso)}
+.fazit mark{background:var(--puder);padding:0 .15em;border-radius:.2em}
+
+.block{background:var(--butter);border-radius:32px;padding:64px 60px}
+.block h2 em{color:var(--espresso)}
+.block .spalten{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;color:#3d2a22}
+.block .label{color:var(--espresso)}.block .label::before{background:var(--espresso)}
+
+.raeume{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.raum{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(59,35,26,.07);display:flex;flex-direction:column}
+.raum img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.raum .t{padding:22px 22px 26px;border-top:6px solid var(--puder)}
+.raum:nth-child(2) .t{border-color:var(--butter)}.raum:nth-child(3) .t{border-color:var(--sand)}.raum:nth-child(4) .t{border-color:var(--braun)}
+.raum h3{font-size:32px}
+.raum p{margin-top:8px;font-size:15px;color:#4a372e;line-height:1.55}
+
+.dunkel{background:var(--espresso);color:#f3e9e2;border-radius:32px;padding:72px 60px}
+.dunkel .label{color:var(--puder)}.dunkel .label::before{background:var(--puder)}
+.dunkel h2{color:#fff}.dunkel h2 em{color:var(--puder)}
+.dunkel .kopf p{color:#dccbc1}
+.angebot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.14)}
+.angebot div.p{display:flex;gap:20px;padding:26px 10px 26px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.angebot div.p:nth-child(odd){padding-right:34px;border-right:1px solid rgba(255,255,255,.14)}
+.angebot div.p:nth-child(even){padding-left:34px}
+.ic{flex:0 0 48px;height:48px;border-radius:12px;background:var(--butter);display:grid;place-items:center}
+.ic svg{width:28px;height:28px}
+.angebot h3{color:#fff;font:600 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.angebot p{font-size:15px;color:#d5c4ba;margin-top:6px;line-height:1.5}
+
+.gemeinsam{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:var(--puder-hell)}
+.gemeinsam img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:50% 40%}
+.gemeinsam .t{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.gemeinsam h2{font-size:clamp(36px,4.2vw,54px);margin-top:16px}
+.gemeinsam p{margin-top:18px;font-size:18px;color:#4a372e}
+
+.anne .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.anne img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.anne h2{font-size:clamp(38px,4.6vw,58px);margin-top:16px}
+.anne p{margin-top:16px;color:#4a372e}
+
+.warteraum{background:var(--braun);color:#fff;border-radius:36px;padding:90px 40px;text-align:center}
+.warteraum h2{font-size:clamp(42px,5.4vw,70px)}
+.warteraum h2{color:#fff}.warteraum h2 em{color:var(--butter)}
+.warteraum .label{color:var(--butter)}.warteraum .label::before{background:var(--puder)}
+.warteraum p{margin:20px auto 0;max-width:560px;font-size:19px;color:#efe2d6}
+.warteraum .knopf{background:var(--butter);color:var(--espresso)}.warteraum .knopf .pfeil{background:var(--espresso);color:var(--butter)}
+.warteraum .knopf{margin-top:34px}
+
+.ganz .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ganz h2{font-size:clamp(38px,4.6vw,58px);margin-top:16px}
+.ganz p{margin-top:16px;color:#4a372e}
+.kreis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kreis span{border-radius:24px;padding:30px 26px;font:400 34px/1.05 "Instrument Serif",serif;color:var(--espresso)}
+.kreis span small{display:block;font:400 15px/1.45 Inter,sans-serif;color:#4a372e;margin-top:10px}
+.kreis .k1{background:var(--butter)}.kreis .k2{background:var(--puder)}.kreis .k3{background:var(--sand)}.kreis .k4{background:var(--espresso);color:#fff}.kreis .k4 small{color:#dccbc1}
+footer{padding:40px 0 50px;font-size:14px;color:var(--leise);text-align:center}
+footer a{color:var(--leise)}
+
+@media (max-width:900px){
+  .hero .wrap,.anne .wrap,.gemeinsam,.ganz .wrap{grid-template-columns:1fr}
+  .raeume{grid-template-columns:1fr 1fr}
+  .stimmen,.block .spalten,.angebot{grid-template-columns:1fr}
+  .angebot div.p:nth-child(odd),.angebot div.p:nth-child(even){padding:22px 0;border-right:0}
+  .block,.dunkel{padding:48px 26px}
+  .gemeinsam img{min-height:360px}
+  .gemeinsam .t{padding:40px 28px}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .raeume{grid-template-columns:1fr}
+  .raum img{aspect-ratio:4/3}
+  nav .knopf{display:none}
+  .foto .zahl{left:10px}.stempel{right:10px}
+  .foto img{height:480px}
+  .hero .wrap>div:first-child{padding-bottom:0}
+  .warteraum{padding:64px 22px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="leiste"><a class="marke" href="#">Anne Siebenkees<span>Soul-Family-Haus</span></a><a class="knopf" href="#warteraum">In den Warteraum <span class="pfeil">→</span></a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="label">Das Soul-Family-Haus</span>
+      <h1>Was wäre, wenn endlich <em>alles zusammenpasst</em>?</h1>
+      <p class="lead">Das Soul-Family-Haus ist ein Zuhause für dich und deine Familie. Für deinen Körper, deine Kinder, deine Seele und dein eigenes Business, an einem Ort und mit Menschen, die denselben Weg gehen.</p>
+      <a class="knopf" href="#warteraum">In den Warteraum <span class="pfeil">→</span></a>
+      <div class="raeume-kurz"><span>Deine Kinder</span><span>Dein Körper</span><span>Deine Seele</span><span>Dein Business</span></div>
+    </div>
+    <div class="foto">
+      <img src="assets/anne-stehend-frei.webp" alt="Anne Siebenkees">
+      <div class="stempel">Bald<br>geöffnet</div>
+      <div class="zahl"><b>4 Räume</b>ein Haus</div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="kopf">
+      <span class="label">Vielleicht kennst du das</span>
+      <h2>Du bist für alle da, nur <em>nicht für dich</em>.</h2>
+      <p>Die Kinder, der Haushalt, die Arbeit, und irgendwo dazwischen die Frage, wo eigentlich du geblieben bist. Vielleicht spürst du schon lange, dass da mehr in dir steckt.</p>
+    </div>
+    <div class="stimmen">
+      <div class="stimme">Ich will meine Kinder verstehen, ohne mich selbst dabei zu verlieren.</div>
+      <div class="stimme">Ich möchte mich in meinem Körper wieder zu Hause fühlen.</div>
+      <div class="stimme">Ich träume von etwas Eigenem, aber weiß nicht, wo ich anfangen soll.</div>
+    </div>
+    <p class="fazit">Im Soul-Family-Haus musst du dich nicht zwischen allem entscheiden. <mark>Hier darf alles zusammenkommen.</mark></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="block">
+      <span class="label">Worum es im Haus geht</span>
+      <h2 style="font-size:clamp(36px,4.6vw,58px);margin-top:16px">Hier wirst du nicht optimiert, sondern <em>entwickelt</em>.</h2>
+      <div class="spalten">
+        <p>Im Haus geht es nicht darum, noch mehr zu schaffen oder dich in eine Form zu pressen. Es geht darum, Schicht für Schicht zu dir zurückzufinden, zu verstehen, wie du gebaut bist, und dein Leben danach auszurichten.</p>
+        <p>Das passiert in deinem Tempo und nicht allein. Du bist umgeben von Menschen, die denselben Weg gehen, und von mir und Expertinnen, die dich dabei begleiten. Ein Raum, in dem du endlich groß träumen darfst.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kopf">
+      <span class="label">Die Räume</span>
+      <h2>Vier Räume, <em>ein Haus</em>.</h2>
+    </div>
+    <div class="raeume">
+      <div class="raum"><img src="assets/kinder.jpg" alt="Mama mit Kindern beim Spielen"><div class="t"><h3>Deine Kinder</h3><p>Holistic Motherhood: deine Kinder naturverbunden und ganzheitlich begleiten, mit Lern-Guides und dem, was Kinder fürs Leben lernen dürfen.</p></div></div>
+      <div class="raum"><img src="assets/koerper.jpg" alt="Korb mit frischem Gemüse aus dem Garten"><div class="t"><h3>Dein Körper</h3><p>Ernährung, natürliche Wege zu mehr Gesundheit, Anleitungen für deinen Garten und Abnehm-Challenges.</p></div></div>
+      <div class="raum"><img src="assets/seele.jpg" alt="Anne mit Heilsteinen und Notizbuch"><div class="t"><h3>Deine Seele</h3><p>Human Design, Heilsteine, ein ruhiges Nervensystem, deine Berufung und der Mut zu deiner eigenen Größe.</p></div></div>
+      <div class="raum"><img src="assets/business.jpg" alt="Anne bei einem Workshop"><div class="t"><h3>Dein Business</h3><p>Dein eigenes Business aufbauen, mit KI-Werkzeugen, die dir den Weg vereinfachen.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ganz" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <span class="label">Ganzheitlich</span>
+      <h2>Alles in dir <em>hängt zusammen</em>.</h2>
+      <p>Wenn du müde bist, schreist du dein Kind schneller an. Wenn dein Nervensystem auf Alarm steht, greifst du zur Schokolade. Und wenn du dich selbst nicht spürst, weißt du auch nicht, was du beruflich willst.</p>
+      <p>Darum schauen wir im Haus nicht nur auf ein Thema. Wir schauen auf deinen Körper, deinen Kopf, deine Seele und deine Familie, und auf das kleine Mädchen in dir, das manchmal noch das Steuer übernimmt. Wenn sich an einer Stelle etwas löst, wird es an den anderen leichter.</p>
+    </div>
+    <div class="kreis">
+            <span class="k1">Körper<small>Essen, Zyklus, Schlaf, Bewegung</small></span>
+      <span class="k2">Seele<small>Human Design, inneres Kind, deine Berufung</small></span>
+      <span class="k4">Kopf<small>Nervensystem, Gedanken, alte Muster</small></span>
+      <span class="k3">Familie<small>Kinder, Partnerschaft, euer Miteinander</small></span>
+      
+          </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="dunkel">
+      <div class="kopf">
+        <span class="label">Was dich erwartet</span>
+        <h2>Alles, was du brauchst, <em>unter einem Dach</em>.</h2>
+        <p>Keine Videokurse, in denen du allein bleibst. Im Haus lernst, wächst und feierst du gemeinsam mit anderen.</p>
+      </div>
+      <div class="angebot">
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="28" width="56" height="44" rx="8"/><path d="M66 44l24-12v36L66 56"/></svg></div><div><h3>Special Calls</h3><p>Regelmäßig live mit mir. Wir schauen auf deine Fragen und auf das, was gerade dran ist.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="12" width="24" height="44" rx="12"/><path d="M26 46c0 13 11 24 24 24s24-11 24-24M50 70v16M38 86h24"/></svg></div><div><h3>Gastexpertinnen</h3><p>Expertinnen und Experten teilen ihr Wissen zu Gesundheit, Kindern, Spiritualität und Business.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 28c-10-8-24-10-38-8v56c14-2 28 0 38 8 10-8 24-10 38-8V20c-14-2-28 0-38 8zM50 28v56"/></svg></div><div><h3>Bibliothek</h3><p>Workshops, Meditationen und Anleitungen, vom Gemüsegarten bis zum Nervensystem, jederzeit zum Nachschauen.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 82l28-44 14 20 10-14 32 38z"/><path d="M60 44V18l16 7-16 7"/></svg></div><div><h3>Challenges</h3><p>Abnehmreisen und gemeinsame Challenges, bei denen du nicht allein bist.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="16" r="7"/><circle cx="20" cy="66" r="7"/><circle cx="80" cy="66" r="7"/></svg></div><div><h3>Masterminds</h3><p>Kleine Runden, in denen ihr eure Vorhaben gemeinsam voranbringt.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="10" width="44" height="80" rx="9"/><path d="M44 80h12"/></svg></div><div><h3>Apps und Tools</h3><p>Eine Familien-App für euren Alltag und euer Miteinander, dazu KI-Werkzeuge für Gesundheit und Business.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="24" r="12"/><path d="M28 88V62c0-12 10-22 22-22s22 10 22 22v26"/></svg></div><div><h3>Für deine Kinder</h3><p>Holistic Motherhood: Kinder naturverbunden begleiten, intuitiv mit ihnen umgehen und Lern-Guides für euren Alltag.</p></div></div>
+        <div class="p"><div class="ic"><svg viewBox="0 0 100 100" fill="none" stroke="#3b231a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 84C30 70 16 57 16 40c0-10 8-18 17-18 7 0 12 4 17 10 5-6 10-10 17-10 9 0 17 8 17 18 0 17-14 30-34 44z"/></svg></div><div><h3>Gemeinschaft</h3><p>Menschen, die dich verstehen, weil sie denselben Weg gehen.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="gemeinsam">
+      <img src="assets/wohnzimmer-jungs.jpg" alt="Anne liest ihren Jungs im Wohnzimmer vor">
+      <div class="t">
+        <span class="label">Die Gemeinschaft</span>
+        <h2>Ein Haus für ein freies und <em>lebendiges</em> Leben.</h2>
+        <p>Ein Raum, in dem du ankommst, in dem du dich erinnerst, wer du bist, und in dem Träume wahr werden dürfen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="anne" style="padding-top:0">
+  <div class="wrap">
+    <img src="assets/anne-portrait-nah.jpg" alt="Anne Siebenkees">
+    <div>
+      <span class="label">Wer dich begleitet</span>
+      <h2>Hi, ich bin <em>Anne</em>.</h2>
+      <p>Ich bin Mama von drei Jungs und habe schon nach meinem ersten Kind gemerkt, dass ich nicht in dieses System passe. 2019 habe ich mit einem drei Monate alten Baby mein erstes Business gegründet, und heute begleite ich als Mentorin Menschen in ihr eigenes Online-Business.</p>
+      <p>Lange habe ich gegen meine Natur gelebt, habe emotional gegessen und hatte durch mein Lipödem jeden Tag Schmerzen. Seit ich verstehe, wie ich gebaut bin, hat sich mein Leben verändert, und mein Körper auch.</p>
+      <p>Alles, was mir auf diesem Weg geholfen hat, findest du im Haus. Für dich, für deine Kinder und für das, was in dir steckt.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="warteraum">
+  <div class="wrap">
+    <div class="warteraum">
+      <span class="label">Der Warteraum</span>
+      <h2 style="margin-top:16px">Bald öffnen sich <em>die Türen</em>.</h2>
+      <p>Komm jetzt schon in den Warteraum. Dort erfährst du als Erste, wann das Haus öffnet.</p>
+      <a class="knopf" href="https://chat.whatsapp.com/Dhsly1cwnxZ7YOULYbXOFA" target="_blank" rel="noopener">In den Warteraum <span class="pfeil">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Anne Siebenkees · <a href="https://instagram.com/annesiebenkees" target="_blank" rel="noopener">@annesiebenkees</a></div>
+    <div style="margin-top:8px">© Anne Siebenkees · <a href="https://checkout.shopify.com/64395542761/policies/26722894057.html?locale=de" target="_blank" rel="noopener">Impressum</a> · <a href="https://checkout.shopify.com/64395542761/policies/26722795753.html?locale=de" target="_blank" rel="noopener">Datenschutz</a> · <a href="https://checkout.shopify.com/64395542761/policies/26722828521.html?locale=de" target="_blank" rel="noopener">AGB</a> · <a href="https://checkout.shopify.com/64395542761/policies/26722762985.html?locale=de" target="_blank" rel="noopener">Widerruf</a></div>
+    <div style="margin-top:8px">Die Inhalte im Haus ersetzen keine medizinische, psychologische oder therapeutische Beratung.</div>
+  </div>
+</footer>
+
+</body>
+</html>
